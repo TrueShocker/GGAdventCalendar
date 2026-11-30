@@ -27,7 +27,7 @@ const days = [
 ];
 
 // Liste des jours où le screamer doit être joué. Ajoutez ou supprimez des valeurs selon votre besoin.
-const screamerDays = [3, 5, 13];
+const screamerDays = [5, 10, 15];
 
 const overriddenMonth = getMonthOverride();
 
