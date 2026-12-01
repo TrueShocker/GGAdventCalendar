@@ -84,7 +84,12 @@ function generateCalendar() {
     dayElement.innerText = day; // Affiche le numéro du jour
 
     // Vérifier si le mois et le jour sont passés ou non
-    if (currentMonth != overriddenMonth || (currentMonth === overriddenMonth && currentDay < day)) {
+    // Determine if the day should be locked based on month override
+    const isLocked = overriddenMonth !== null
+      ? (currentMonth != overriddenMonth || (currentMonth === overriddenMonth && currentDay < day))
+      : (currentDay < day);
+    
+    if (isLocked) {
       dayElement.classList.add('locked'); // Ajoute une classe "verrouillée"
       dayElement.style.cursor = 'not-allowed'; // Change le curseur pour indiquer que l'élément est désactivé
 
